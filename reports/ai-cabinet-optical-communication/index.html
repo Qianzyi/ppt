@@ -537,20 +537,12 @@
       <p class="meta">技术教育主线 · 投资框架辅助 · HTML版</p>
       <nav aria-label="目录">
         <a href="#summary">1. 执行摘要</a>
-        <a href="#hundred-pages">2. 100页讲义版</a>
-        <a href="#why-optics">3. 为什么需要光通信</a>
-        <a href="#bit-journey">4. 一个bit的旅程</a>
+        <a href="#hundred-pages">2. 核心120页</a>
+        <a href="#manufacturing-deep">3. 制造工艺</a>
+        <a href="#competition-matrix">4. 竞争格局</a>
         <a href="#module-teardown">5. 光模块拆解</a>
-        <a href="#optical-chips">6. EML、CW与硅光</a>
-        <a href="#dsp">7. DSP原理</a>
-        <a href="#passives">8. MPO、FAU与无源器件</a>
-        <a href="#switches">9. 交换机与网络架构</a>
-        <a href="#roadmap">10. 技术路线</a>
-        <a href="#chain">11. 产业链地图</a>
-        <a href="#cases">12. 案例研究</a>
-        <a href="#tracking">13. 投资跟踪框架</a>
-        <a href="#risks">14. 风险与误区</a>
-        <a href="#glossary">15. 术语与参考资料</a>
+        <a href="#roadmap">6. 技术路线</a>
+        <a href="#glossary">7. 术语与来源</a>
       </nav>
     </aside>
 
@@ -659,9 +651,10 @@
       </section>
 
       <section id="hundred-pages">
-        <span class="chapter-kicker">02 · 100-Page Training Edition</span>
-        <h2>100页讲义版：从零基础到产业链尽调</h2>
-        <p class="lead">这一节把报告扩成“约100页PPT讲义”的阅读颗粒度。每张页卡只讲一个问题：先把通信原理讲成外行能懂的话，再补充生产工艺、设备、主要厂商、竞争格局和投资跟踪点。后续转PPT时，这100张页卡可以直接拆成页面。</p>
+        <!-- CORE_120_PAGE_TRAINING: short-toc more-than-100-core-pages -->
+        <span class="chapter-kicker">02 · 120-Page Core Training Edition</span>
+        <h2>120页核心讲义版：从零基础到产业链尽调</h2>
+        <p class="lead">这一节把报告扩成“超过100页PPT讲义”的阅读颗粒度，当前为120张核心页卡。每张页卡只讲一个问题：先把通信原理讲成外行能懂的话，再补充生产工艺、设备、主要厂商、竞争格局和投资跟踪点。后续转PPT时，这120张页卡可以直接拆成页面。</p>
 
         <div class="callout">
           <strong>阅读方法：</strong>完全不懂通信的读者，先看001-020建立常识；想看光模块拆解，看021-035；想看光芯片和制造，看036-060；想看DSP、连接器、交换机和产业链，看061-100。涉及份额的地方采用“公开资料口径”：有明确披露才写精确数，没有披露则用梯队和方向性描述。
@@ -768,9 +761,29 @@
           <article class="page-card"><h3>098. 如何看公告</h3><p>“发布1.6T样品”不等于“批量出货”；“通过认证”不等于“主力份额”；“客户合作”不等于“盈利释放”。</p><p>要问：规格、客户、数量、时间、毛利、良率、物料来源。</p></article>
           <article class="page-card"><h3>099. 如何搭跟踪表</h3><p>把每家公司拆成：产品代际、客户、核心物料、产能、良率、认证、ASP、毛利率、资本开支、技术路线。每季更新一次。</p><p>这样比追概念新闻更接近产业研究。</p></article>
           <article class="page-card"><h3>100. 总结</h3><p>AI光通信是计算集群规模化后的物理必然。真正的投资研究，要同时懂光学、电学、制造、客户认证和竞争格局。</p><p>一句话：光模块是入口，产业链和制造能力才是深水区。</p></article>
+          <article class="page-card"><h3>101. InP衬底供应</h3><p>InP衬底是EML、DFB、SOA等III-V光芯片的起点。衬底晶体缺陷、位错密度、尺寸、掺杂和表面质量，会影响后续外延层和激光器寿命。</p><p>投资看点：衬底大尺寸化、供应稳定性、外延片自制比例和头部激光厂长期采购。</p></article>
+          <article class="page-card"><h3>102. 外延片不是普通晶圆</h3><p>外延片是在衬底上长出多层精密半导体结构。激光器的有源区、量子阱、包层、接触层都在外延中形成，厚度和成分误差会直接影响波长和效率。</p><p>外延能力往往是光芯片公司真正的护城河之一。</p></article>
+          <article class="page-card"><h3>103. DFB光栅工艺</h3><p>DFB激光器靠周期光栅选择单一波长。光栅周期、深度、相移设计和刻蚀粗糙度决定波长稳定性、边模抑制比和阈值电流。</p><p>这类工艺不是买设备即可复制，需要设计、工艺和测试长期闭环。</p></article>
+          <article class="page-card"><h3>104. EAM区怎么工作</h3><p>EML里的EAM利用电场改变材料吸收，类似高速光阀。EAM要和DFB激光器光学匹配，也要和Driver电学匹配。</p><p>如果吸收不够，消光比差；如果损耗太大，输出光功率不够。</p></article>
+          <article class="page-card"><h3>105. 光芯片良率</h3><p>良率来自每一步小概率失效的乘积：外延缺陷、光栅偏差、刻蚀粗糙、金属接触、腔面镀膜、封装耦合和老化筛选都会吃掉良率。</p><p>高端光芯片扩产慢，常常是因为良率爬坡慢，而不是厂房不够。</p></article>
+          <article class="page-card"><h3>106. 晶圆级测试</h3><p>光芯片测试要测光功率、阈值电流、斜率效率、波长、带宽、暗电流、响应度和温度特性。硅光还需要晶圆级光探针和光栅耦合测试。</p><p>测试越早发现问题，封装浪费越少。</p></article>
+          <article class="page-card"><h3>107. 主动耦合</h3><p>主动耦合是在点亮激光或注入光信号的同时移动光纤、透镜或芯片，找到光功率最大的对准位置，再固化固定。</p><p>它比被动装配更慢更贵，但高端硅光和光引擎常离不开它。</p></article>
+          <article class="page-card"><h3>108. 胶水与固化</h3><p>光学胶水看似不起眼，但收缩率、热膨胀、吸湿和长期老化都会改变对准位置。固化过程也可能让耦合点漂移。</p><p>高良率量产需要材料、工艺窗口和自动化设备一起优化。</p></article>
+          <article class="page-card"><h3>109. 金线、倒装与共封装</h3><p>传统光组件可能用金线键合，高速电接口则更偏向倒装、短互联和更低寄生参数。CPO/NPO会进一步压缩电连接长度。</p><p>封装从“保护芯片”升级成“决定性能”。</p></article>
+          <article class="page-card"><h3>110. 热漂移</h3><p>激光器波长、硅光环形器件、AWG和薄膜滤波器都可能随温度变化。温漂会让波长偏离滤波器或接收窗口。</p><p>解决方案包括TEC、无热化设计、反馈控制和系统冗余。</p></article>
+          <article class="page-card"><h3>111. 1.6T BOM变化</h3><p>1.6T不是800G简单翻倍。它可能需要更高端DSP、200G/lane EML或硅光、更多高频材料、更强散热和更复杂测试。</p><p>价值量变化要拆到BOM层，而不是只看模块ASP。</p></article>
+          <article class="page-card"><h3>112. LPO的测试边界</h3><p>LPO把模块内DSP能力转移到主机侧后，测试责任也更难划分。模块、交换ASIC、板材、连接器和固件必须一起验证。</p><p>这会提高头部客户和头部模块厂之间的协同壁垒。</p></article>
+          <article class="page-card"><h3>113. CPO故障模型</h3><p>可插拔模块坏了可以拔掉换；CPO光引擎靠近或进入交换芯片封装，故障更换复杂。外置光源、冗余光路和可观测性因此很重要。</p><p>CPO节奏取决于运维模型，不只取决于实验室性能。</p></article>
+          <article class="page-card"><h3>114. 光引擎</h3><p>光引擎把PIC、光源接口、Driver/TIA、FAU和封装整合成靠近ASIC的小系统。它比可插拔模块更像半导体封装件。</p><p>竞争会从模块装配能力转向先进封装和系统协同能力。</p></article>
+          <article class="page-card"><h3>115. 设备国产化</h3><p>光通信制造设备包括MOCVD、刻蚀、镀膜、光刻、键合、自动耦合、老化和高速测试。部分环节国产替代进展较快，部分高端设备仍依赖海外。</p><p>设备国产化会影响成本、扩产和供应链安全。</p></article>
+          <article class="page-card"><h3>116. 材料国产化</h3><p>关键材料包括InP衬底、GaAs衬底、SOI/LNOI晶圆、光学胶、陶瓷、透镜、镀膜材料和高频板材。</p><p>材料能否稳定批量供应，比单次样品性能更重要。</p></article>
+          <article class="page-card"><h3>117. 产能扩张节奏</h3><p>模块装配产能相对容易扩，光芯片、外延、测试和客户认证更慢。供需紧张时，真正瓶颈往往在上游或测试，不在最后组装。</p><p>研究扩产要问：扩的是哪一道工序。</p></article>
+          <article class="page-card"><h3>118. 价格传导</h3><p>上游EML/DSP/CW涨价时，模块厂未必能完全转嫁给客户；模块ASP年降时，上游也可能被要求降价。</p><p>利润弹性取决于谁短缺、谁可替代、谁掌握客户认证。</p></article>
+          <article class="page-card"><h3>119. 公司尽调问题清单</h3><p>问模块厂：客户是谁、800G/1.6T占比、核心物料来源、良率、海外产能、认证进度、ASP年降。问上游：产能、良率、客户锁定和替代难度。</p><p>好问题比模型里多填一位小数更有价值。</p></article>
+          <article class="page-card"><h3>120. 从HTML到PPT怎么拆</h3><p>001-020做基础通信科普，021-035做光模块拆解，036-060做光芯片制造，061-080做网络架构和代际，081-100做竞争格局，101-120做制造瓶颈和尽调清单。</p><p>这就是后续PPT的自然页序。</p></article>
         </div>
 
-        <div class="deep-panel">
+        <div class="deep-panel" id="manufacturing-deep">
           <!-- DEEP_MANUFACTURING: InP MOCVD SiPh TFLN process equipment -->
           <h3>光芯片制造工艺深水区：InP、硅光、薄膜铌酸锂分别怎么做</h3>
           <p>光芯片不是“设计好交给代工厂”这么简单。不同材料平台的制造逻辑完全不同：InP擅长发光，硅光擅长集成和CMOS兼容，薄膜铌酸锂擅长高速低损耗调制。每条路线都需要专门设备、工艺窗口和封装测试能力。</p>
@@ -785,7 +798,7 @@
           </table>
         </div>
 
-        <div class="deep-panel">
+        <div class="deep-panel" id="competition-matrix">
           <!-- COMPETITION_MATRIX: public-source-share-framework suppliers market-structure -->
           <h3>核心生产商与竞争格局总表</h3>
           <p>下表把“核心生产商、占比、竞争格局”统一放在一个公开口径框架里。由于很多精确份额来自付费报告或客户BOM，本文只在公开摘要明确支持时给出方向性结论；否则用梯队和格局描述，避免假精确。</p>
