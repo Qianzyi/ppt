@@ -81,6 +81,7 @@
 
     .toc nav a {
       display: block;
+      min-width: 0;
       padding: 8px 10px;
       border-radius: 8px;
       color: #cbd5e1;
@@ -390,6 +391,72 @@
       letter-spacing: 0;
     }
 
+    .page-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+      counter-reset: report-page;
+    }
+
+    .page-card {
+      counter-increment: report-page;
+      min-height: 220px;
+      padding: 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+      position: relative;
+    }
+
+    .page-card::before {
+      content: "PAGE " counter(report-page, decimal-leading-zero);
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #101820;
+      color: #fff;
+      font-family: "Bahnschrift", "Microsoft YaHei", sans-serif;
+      font-size: 11px;
+      font-weight: 760;
+      letter-spacing: 0.02em;
+    }
+
+    .page-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .page-card p {
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .page-card .formula {
+      margin: 10px 0;
+      padding: 9px 10px;
+      background: #f5f7fb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .deep-panel {
+      margin: 24px 0;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
     @media (max-width: 980px) {
       html,
       body {
@@ -403,8 +470,12 @@
       }
       .toc nav {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         gap: 4px;
+      }
+      .toc nav a {
+        word-break: break-all;
+        overflow-wrap: anywhere;
       }
       main {
         width: 100vw;
@@ -413,6 +484,7 @@
         overflow: hidden;
       }
       .grid, .grid.two, .grid.four { grid-template-columns: 1fr; }
+      .page-grid { grid-template-columns: 1fr; }
       .diagram {
         max-width: 100%;
         overflow-x: auto;
@@ -465,19 +537,20 @@
       <p class="meta">技术教育主线 · 投资框架辅助 · HTML版</p>
       <nav aria-label="目录">
         <a href="#summary">1. 执行摘要</a>
-        <a href="#why-optics">2. 为什么需要光通信</a>
-        <a href="#bit-journey">3. 一个bit的旅程</a>
-        <a href="#module-teardown">4. 光模块拆解</a>
-        <a href="#optical-chips">5. EML、CW与硅光</a>
-        <a href="#dsp">6. DSP原理</a>
-        <a href="#passives">7. MPO、FAU与无源器件</a>
-        <a href="#switches">8. 交换机与网络架构</a>
-        <a href="#roadmap">9. 技术路线</a>
-        <a href="#chain">10. 产业链地图</a>
-        <a href="#cases">11. 案例研究</a>
-        <a href="#tracking">12. 投资跟踪框架</a>
-        <a href="#risks">13. 风险与误区</a>
-        <a href="#glossary">14. 术语与参考资料</a>
+        <a href="#hundred-pages">2. 100页讲义版</a>
+        <a href="#why-optics">3. 为什么需要光通信</a>
+        <a href="#bit-journey">4. 一个bit的旅程</a>
+        <a href="#module-teardown">5. 光模块拆解</a>
+        <a href="#optical-chips">6. EML、CW与硅光</a>
+        <a href="#dsp">7. DSP原理</a>
+        <a href="#passives">8. MPO、FAU与无源器件</a>
+        <a href="#switches">9. 交换机与网络架构</a>
+        <a href="#roadmap">10. 技术路线</a>
+        <a href="#chain">11. 产业链地图</a>
+        <a href="#cases">12. 案例研究</a>
+        <a href="#tracking">13. 投资跟踪框架</a>
+        <a href="#risks">14. 风险与误区</a>
+        <a href="#glossary">15. 术语与参考资料</a>
       </nav>
     </aside>
 
@@ -582,6 +655,154 @@
               <text x="418" y="375" font-size="13" fill="#5c6978">核心问题：每一代速率提升，都会重新分配带宽、功耗、成本、可靠性和价值量。</text>
             </g>
           </svg>
+        </div>
+      </section>
+
+      <section id="hundred-pages">
+        <span class="chapter-kicker">02 · 100-Page Training Edition</span>
+        <h2>100页讲义版：从零基础到产业链尽调</h2>
+        <p class="lead">这一节把报告扩成“约100页PPT讲义”的阅读颗粒度。每张页卡只讲一个问题：先把通信原理讲成外行能懂的话，再补充生产工艺、设备、主要厂商、竞争格局和投资跟踪点。后续转PPT时，这100张页卡可以直接拆成页面。</p>
+
+        <div class="callout">
+          <strong>阅读方法：</strong>完全不懂通信的读者，先看001-020建立常识；想看光模块拆解，看021-035；想看光芯片和制造，看036-060；想看DSP、连接器、交换机和产业链，看061-100。涉及份额的地方采用“公开资料口径”：有明确披露才写精确数，没有披露则用梯队和方向性描述。
+        </div>
+
+        <div class="page-grid">
+          <article class="page-card"><h3>001. 通信到底在传什么</h3><p>通信传的不是“文件”本身，而是一串bit。图片、模型参数、梯度、数据库请求，最终都被编码成0和1。光通信的任务，是让这些0和1在很短时间内跨过服务器、交换机和机柜。</p><p class="formula">外行记法：计算负责“想”，通信负责“说”；GPU很会想，但如果说话太慢，整群GPU就会互相等。</p></article>
+          <article class="page-card"><h3>002. bit、符号和lane</h3><p>bit是信息最小单位，符号是一次发送的电平/光强状态，lane是并行车道。800G并不一定是一条800G车道，常见做法是8条100G或4条200G lane组合。</p><p>投资看点：lane速率提高会同步提高DSP、激光器、调制器、PCB和连接器难度。</p></article>
+          <article class="page-card"><h3>003. 带宽和延迟不是一回事</h3><p>带宽像公路每小时能过多少车，延迟像单辆车从A到B需要多久。AI训练既要大带宽搬运张量，也要低延迟完成同步；只提高带宽但拥塞严重，GPU仍会等待。</p><p>网络设备和光模块的价值，来自同时改善吞吐、拥塞和可靠性。</p></article>
+          <article class="page-card"><h3>004. 东西向流量为何爆发</h3><p>普通互联网更多是用户访问服务器，AI训练则是服务器之间频繁交换数据。每轮训练都可能涉及梯度同步、参数更新、检查点写入和数据重排，东西向流量远高于传统Web应用。</p><p>因此AI数据中心的网络资本开支弹性，往往高于普通云计算升级周期。</p></article>
+          <article class="page-card"><h3>005. Scale-up是什么</h3><p>Scale-up是把多个GPU做成更像一台大机器，强调低延迟、高带宽和强一致性。机柜内的NVLink类互联、专用交换结构和短距高密度连接，通常属于这个思路。</p><p>光通信进入机柜内部后，会改变短距连接、光引擎和CPO/NPO的价值分布。</p></article>
+          <article class="page-card"><h3>006. Scale-out是什么</h3><p>Scale-out是把许多服务器通过数据中心网络横向扩展。Leaf-spine、rail-optimized、InfiniBand或以太网集群都服务于这个目标。</p><p>Scale-out越大，跨机柜、跨交换机链路越多，800G/1.6T光模块需求越强。</p></article>
+          <article class="page-card"><h3>007. 铜为什么会遇到极限</h3><p>电信号在铜里传播会损耗高频成分，线越长、频率越高，眼图越容易闭合。还会出现反射、串扰、插入损耗、回波损耗和EMI问题。</p><p>铜不是被淘汰，而是被限制在更短、更可控、更便宜的距离里。</p></article>
+          <article class="page-card"><h3>008. 光为什么适合长一点的高速链路</h3><p>光纤损耗低、带宽高、抗电磁干扰，细而轻，适合密集布线。代价是两端必须做电-光-电转换，带来激光器、调制器、探测器和封装成本。</p><p>核心权衡：距离和带宽越高，光的优势越明显。</p></article>
+          <article class="page-card"><h3>009. 链路预算是什么</h3><p>链路预算是发射光功率减去沿途损耗后，接收端还能不能看清信号。损耗来自连接器、FAU、光纤、透镜、耦合、温漂和器件老化。</p><p>外行记法：不是灯亮就行，要亮到另一端还能分清四个PAM4电平。</p></article>
+          <article class="page-card"><h3>010. 光模块是一个系统</h3><p>光模块不是“激光器盒子”。它包含高速电接口、DSP/CDR、Driver、TIA、激光器/调制器、PD、光学耦合、连接器、MCU、固件、PCB、外壳和散热。</p><p>模块厂的壁垒是系统集成、测试、良率和客户认证。</p></article>
+          <article class="page-card"><h3>011. Host接口</h3><p>Host接口是模块和交换机/网卡连接的电气边界。QSFP-DD、OSFP等形态定义机械、电气、热和管理接口，决定模块如何插入系统。</p><p>标准化形态提高可维护性，但也限制空间和散热，逼迫模块厂提高单位体积性能。</p></article>
+          <article class="page-card"><h3>012. SerDes</h3><p>SerDes把芯片内部并行数据转换成高速串行数据，也把接收数据还原。112G/224G SerDes是交换ASIC、DSP和高速模块的底层能力。</p><p>生产商：Broadcom、Marvell、NVIDIA、Cisco/Silicon One等在交换芯片或DSP中集成高端SerDes能力。</p></article>
+          <article class="page-card"><h3>013. PAM4为什么难</h3><p>PAM4用四个电平传输2个bit，带宽效率高，但电平间隔比NRZ小。噪声、抖动、非线性和反射更容易造成误判。</p><p>这就是DSP、FEC、链路训练和高质量模拟前端重要的根本原因。</p></article>
+          <article class="page-card"><h3>014. DSP的总功能</h3><p>DSP负责均衡、时钟恢复、FEC、lane映射、诊断和管理。它让模块两端的电接口边界更清晰，提升互通性和链路鲁棒性。</p><p>竞争格局：高速PAM4 DSP主要由Broadcom、Marvell、MaxLinear、Semtech等参与，头部客户更看功耗和生态。</p></article>
+          <article class="page-card"><h3>015. 均衡器</h3><p>均衡器补偿通道高频损耗和码间串扰。发送端预加重，接收端CTLE/DFE或数字均衡，把被通道拉糊的信号重新拉开。</p><p>难点：补偿过度会放大噪声，补偿不足会误码上升。</p></article>
+          <article class="page-card"><h3>016. FEC</h3><p>FEC给数据加冗余，允许接收端纠正一定错误。高速PAM4链路的pre-FEC误码可能不低，但post-FEC必须满足系统可靠性要求。</p><p>代价：FEC会带来功耗、延迟和芯片面积。</p></article>
+          <article class="page-card"><h3>017. CDR</h3><p>CDR从数据流中恢复采样时钟。没有准确时钟，接收端不知道应该在哪个瞬间判断电平。</p><p>外行记法：在嘈杂鼓点中找准拍子；节拍错了，再强的纠错也救不回来。</p></article>
+          <article class="page-card"><h3>018. DSP供应格局</h3><p>高端DSP不是通用芯片，要求先进制程、模拟/数字混合设计、SerDes IP和客户互通验证。Marvell公开Nova系列覆盖1.6T PAM4 DSP，Broadcom也持续发布高速DSP/交换ASIC平台。</p><p>占比：具体份额多在付费报告中，公开资料更适合判断头部梯队。</p></article>
+          <article class="page-card"><h3>019. Driver</h3><p>Driver把DSP或主机侧信号放大到足以驱动激光器/调制器。EML、硅光MZM、薄膜铌酸锂调制器需要的驱动幅度、线性和带宽不同。</p><p>关键厂商：Macom、Semtech、MaxLinear、Broadcom、Marvell及模块厂自研/定制方案。</p></article>
+          <article class="page-card"><h3>020. TIA</h3><p>PD输出是微弱电流，TIA负责转换并放大成电压。接收灵敏度、噪声、电容和带宽决定链路余量。</p><p>TIA常与Driver、DSP和光接收组件共同优化，单独看芯片参数不够。</p></article>
+          <article class="page-card"><h3>021. PCB高频板</h3><p>模块内PCB不是普通电路板。高速差分线要控制阻抗、损耗、串扰、回流路径和过孔寄生。1.6T模块中，PCB材料和布局会直接影响误码和功耗。</p><p>供应链看点：高频材料、HDI、散热铜、仿真和测试能力。</p></article>
+          <article class="page-card"><h3>022. 电源和热管理</h3><p>模块功耗集中在DSP、Driver、激光器和TIA。热从芯片传到导热垫、金属壳、散热片和交换机风道。</p><p>热设计差会导致激光器波长漂移、DSP降频、误码上升和寿命缩短。</p></article>
+          <article class="page-card"><h3>023. MCU与固件</h3><p>模块内MCU负责温度、电压、光功率、告警、调参和I2C/CMIS管理。云厂商会通过固件读取健康状态并做运维。</p><p>高端模块的软件能力越来越重要：故障定位、远程诊断和批量配置都靠它。</p></article>
+          <article class="page-card"><h3>024. 测试为什么贵</h3><p>高速模块要测BER、眼图、光谱、温循、老化、插拔、互通和压力场景。测试设备包括BERT、采样示波器、光谱仪、光功率计、温箱和自动耦合平台。</p><p>放量瓶颈常常不只是产线，还有测试时间和测试设备。</p></article>
+          <article class="page-card"><h3>025. TOSA与ROSA</h3><p>TOSA是发射光组件，ROSA是接收光组件。传统模块会把激光器、调制器、透镜、隔离器和光纤接口封装成子组件；硅光路线则更多转向PIC和光引擎。</p><p>价值从“分立组件装配”逐步向“集成光引擎+精密封装”迁移。</p></article>
+          <article class="page-card"><h3>026. EML原理</h3><p>EML把DFB激光器和电吸收调制器集成在InP平台。激光器发光，调制器通过电场改变吸收，让光强随数据变化。</p><p>优势：高速、成熟、链路性能好；挑战：InP产能、良率和200G/lane难度。</p></article>
+          <article class="page-card"><h3>027. DML原理</h3><p>DML直接调制激光器电流，结构简单、成本低。高速下容易出现啁啾和频率响应限制，传输距离和速率受约束。</p><p>DML适合成本敏感短距，但在高端AI 800G/1.6T核心链路中通常不是唯一答案。</p></article>
+          <article class="page-card"><h3>028. EML制造概览</h3><p>EML制造通常包括InP衬底、外延生长、多量子阱、有源区定义、DFB光栅、波导刻蚀、调制器区、金属电极、钝化、解理、镀膜、芯片测试和封装。</p><p>难点是光、电、热、材料缺陷同时控制。</p></article>
+          <article class="page-card"><h3>029. 磷化铟InP为什么重要</h3><p>InP是III-V族化合物半导体，适合做1.3/1.55微米通信波段激光器和调制器。硅很擅长做电子和波导，但发光效率差，所以高性能光源常依赖InP。</p><p>供应链看点：InP衬底、外延片、MOCVD产能和良率。</p></article>
+          <article class="page-card"><h3>030. MOCVD</h3><p>MOCVD用金属有机源和气体在晶圆上沉积精确外延层，是InP激光器和EML的核心设备之一。外延层厚度、组分和界面质量决定发光效率和可靠性。</p><p>设备与工艺门槛高，调机经验非常重要。</p></article>
+          <article class="page-card"><h3>031. 光栅与光刻</h3><p>DFB激光器需要周期性光栅选择波长。光栅周期在纳米到亚微米尺度，对光刻、电子束光刻、干法刻蚀和再生长工艺要求高。</p><p>波长一致性影响模块良率和WDM系统稳定性。</p></article>
+          <article class="page-card"><h3>032. 刻蚀与钝化</h3><p>ICP/RIE干法刻蚀用于定义波导、台面和沟槽；湿法刻蚀用于选择性材料去除。钝化层降低表面缺陷和漏电。</p><p>刻蚀粗糙会增加光损耗，钝化差会影响寿命和高温可靠性。</p></article>
+          <article class="page-card"><h3>033. 金属化和电极</h3><p>激光器和调制器需要P/N电极、接触金属、退火和传输线设计。高速EML的电极既要导电，又要像射频传输线一样匹配阻抗。</p><p>光芯片制造本质是光学和射频同时优化。</p></article>
+          <article class="page-card"><h3>034. 解理、镀膜、老化</h3><p>III-V激光芯片常通过解理形成腔面，再做AR/HR镀膜控制反射率。出厂前要做老化筛选和可靠性测试，剔除早期失效器件。</p><p>这也是为什么光芯片产能不能像普通封装件那样快速爬坡。</p></article>
+          <article class="page-card"><h3>035. CW Laser</h3><p>CW激光器持续输出稳定光，常作为硅光PIC或CPO光引擎的外部光源。它不直接承载数据，数据在外部调制器上编码。</p><p>竞争格局：Lumentum、Coherent、Broadcom等公开资料均覆盖相关光源或组件。</p></article>
+          <article class="page-card"><h3>036. 外置光源ELSFP</h3><p>外置光源把激光器从热而拥挤的光引擎附近拿出来，做成可维护光源模块。OIF已发布ELSFP相关实现协议。</p><p>适用场景：CPO/NPO和硅光系统，需要集中光源和更好的维护模型。</p></article>
+          <article class="page-card"><h3>037. 硅光PIC基础</h3><p>硅光PIC把波导、调制器、复用器、分束器和探测器集成在硅基平台上。它像把一套光学实验台缩到芯片上。</p><p>优势是集成和规模制造潜力；难点是光源、耦合、热漂移和封装。</p></article>
+          <article class="page-card"><h3>038. 硅光晶圆制造</h3><p>硅光通常从SOI晶圆开始，经过光刻、刻蚀、离子注入、退火、氧化/沉积、金属化和钝化。Ge探测器需要外延或选择性生长。</p><p>可利用CMOS工艺，但设计规则和测试方法与纯电子芯片不同。</p></article>
+          <article class="page-card"><h3>039. 硅光调制器</h3><p>常见硅光调制器利用载流子耗尽/注入改变折射率，如Mach-Zehnder调制器或环形调制器。MZM线性好但面积较大，环形器件小但对温度敏感。</p><p>Driver和温控策略会影响系统功耗。</p></article>
+          <article class="page-card"><h3>040. Ge探测器</h3><p>硅对通信波段吸收弱，常在硅光平台集成锗探测器。Ge PD把光信号转换为电流，再由TIA放大。</p><p>难点：暗电流、带宽、耦合和与硅工艺兼容。</p></article>
+          <article class="page-card"><h3>041. 硅光封装</h3><p>硅光封装的核心是把光纤、FAU、透镜、CW光源和PIC稳定连接。光耦合效率、热漂移和自动化装配决定量产成本。</p><p>很多硅光项目失败不在芯片版图，而在封装和测试。</p></article>
+          <article class="page-card"><h3>042. 薄膜铌酸锂TFLN</h3><p>薄膜铌酸锂利用铌酸锂强电光效应做高速低损耗调制器。它的吸引力是高带宽、低驱动电压和线性度，适合高速相干和部分强度调制探索。</p><p>挑战：晶圆供应、刻蚀、耦合、封装和与硅光/CMOS生态衔接。</p></article>
+          <article class="page-card"><h3>043. TFLN制造</h3><p>TFLN通常涉及薄膜铌酸锂晶圆、键合或离子切片、波导刻蚀、电极沉积、抛光、端面/光栅耦合和封装。铌酸锂刻蚀难，侧壁粗糙会带来损耗。</p><p>设备：光刻、ICP刻蚀、PVD金属、CMP/抛光、探针台和高速测试。</p></article>
+          <article class="page-card"><h3>044. TFLN与InP/硅光关系</h3><p>InP擅长发光，硅光擅长集成无源和规模制造，TFLN擅长高速低损耗调制。三者不是简单替代，而是在不同链路预算、功耗和带宽要求下组合。</p><p>投资要看客户是否愿意为性能接受封装复杂度。</p></article>
+          <article class="page-card"><h3>045. VCSEL</h3><p>VCSEL垂直出光，适合多模短距和阵列化。成本和制造优势明显，但距离和高速性能受限制。</p><p>在AI数据中心里，VCSEL可用于短距SR场景，但长距/单模核心链路仍依赖EML、硅光或其他方案。</p></article>
+          <article class="page-card"><h3>046. PD类型</h3><p>PIN PD结构简单，APD有内部增益但偏压和噪声更复杂。数据中心短距IMDD多看PIN/Ge PD和TIA组合，相干长距则有更复杂接收结构。</p><p>接收端良率会反向影响发射功率需求。</p></article>
+          <article class="page-card"><h3>047. WDM</h3><p>WDM把多个波长合在一根光纤里，提高单纤容量。CWDM波长间隔大、成本低；DWDM间隔小、容量高但温控和滤波复杂。</p><p>1.6T和更高速模块常通过多波长、多lane组合实现。</p></article>
+          <article class="page-card"><h3>048. AWG</h3><p>AWG是阵列波导光栅，用于波长复用/解复用。它像光学分拣机，把不同颜色的光分到不同通道。</p><p>关键指标：插损、串扰、通道均匀性和温漂。</p></article>
+          <article class="page-card"><h3>049. 滤波器</h3><p>薄膜滤波器、微环、AWG等都可承担波长选择功能。滤波器影响通道隔离和链路预算。</p><p>生产难点：镀膜一致性、温度稳定、装配角度和批量测试。</p></article>
+          <article class="page-card"><h3>050. 隔离器</h3><p>隔离器阻止反射光回到激光器。反射会造成激光器不稳定、噪声上升甚至模式跳变。</p><p>CW光源、EML模块和CPO外置光源都需要关注隔离和回损。</p></article>
+          <article class="page-card"><h3>051. 透镜和准直器</h3><p>透镜把发散光变成可控光束，准直器让光束平行。它们决定激光器、PIC和光纤之间的耦合效率。</p><p>壁垒在亚微米装配、胶水固化、热漂移和自动化耦合。</p></article>
+          <article class="page-card"><h3>052. FAU</h3><p>FAU把多根光纤排成精密阵列，与PIC或光组件耦合。纤芯位置、端面角度、V槽精度和胶水稳定性都会影响插损。</p><p>代表厂商/类别：Corning、Molex、TFC、Senko及各类精密无源器件厂。</p></article>
+          <article class="page-card"><h3>053. MPO/MTP</h3><p>MPO/MTP是多芯连接器，解决高密度并行布线。核心是多根光纤同时低损耗对准。</p><p>代表厂商：US Conec、Senko、Corning、Molex等。竞争看端面加工、专利、规模和客户认证。</p></article>
+          <article class="page-card"><h3>054. LC、SN、MDC</h3><p>LC是传统双芯连接器；SN、MDC等新型小型连接器用于更高密度前面板。连接器选择影响布线密度、维护和链路损耗。</p><p>AI机房布线越密，连接器和跳线管理越重要。</p></article>
+          <article class="page-card"><h3>055. 单模与多模光纤</h3><p>单模纤芯小，适合长距离和高带宽；多模纤芯大，短距成本低但模态色散限制距离。数据中心高速AI链路大量使用单模方案。</p><p>光纤不是瓶颈小件，布线规划会影响整个集群运维。</p></article>
+          <article class="page-card"><h3>056. 机房布线</h3><p>光纤布线包括主干、配线架、跳线、极性管理、标签和余纤管理。高密度AI机柜中，线缆半径、散热通道和维护路径都要提前设计。</p><p>布线错误会造成排查成本，影响集群上线速度。</p></article>
+          <article class="page-card"><h3>057. 插损和回损</h3><p>插损是信号通过组件后变弱；回损是反射回来的比例。插损吃掉链路预算，回损干扰激光器和接收端。</p><p>FAU、MPO、透镜、滤波器每个小损耗加起来，可能决定模块良率。</p></article>
+          <article class="page-card"><h3>058. 测试设备</h3><p>高速光通信测试依赖BERT、实时/采样示波器、光谱仪、网络分析仪、光功率计、偏振控制、温箱和自动化耦合设备。</p><p>设备供应商包括Keysight、Tektronix、Anritsu、EXFO、VIAVI等。</p></article>
+          <article class="page-card"><h3>059. 可靠性测试</h3><p>可靠性包括高温高湿、温度循环、机械振动、ESD、激光寿命、插拔寿命和长期误码。云厂商会看现场失效率，而不是只看实验室样品。</p><p>可靠性是客户认证的核心门槛。</p></article>
+          <article class="page-card"><h3>060. Form factor</h3><p>OSFP、QSFP-DD、OSFP-XD等形态定义模块尺寸、电接口、热和机械。高速升级会要求更大散热面积或更多电lane。</p><p>形态变化会影响模块厂、连接器、交换机面板和客户库存。</p></article>
+          <article class="page-card"><h3>061. OSFP散热</h3><p>OSFP体积较大，散热空间更充足，常被AI高功耗模块采用。800G/1.6T模块功耗上升后，OSFP热设计优势更明显。</p><p>但客户也要考虑端口密度、机箱风道和采购生态。</p></article>
+          <article class="page-card"><h3>062. QSFP-DD</h3><p>QSFP-DD强调向QSFP生态兼容和高密度。它在数据中心有广泛基础，但高功耗模块热设计更紧张。</p><p>竞争不是谁绝对胜出，而是客户机型、运维习惯和功耗约束共同决定。</p></article>
+          <article class="page-card"><h3>063. LPO</h3><p>LPO去掉或弱化模块内DSP，降低模块功耗和延迟。代价是主机侧ASIC必须承担更多信号处理，互通边界变窄。</p><p>格局影响：可能压缩独立DSP价值，提高系统厂商和头部模块厂协同壁垒。</p></article>
+          <article class="page-card"><h3>064. CPO</h3><p>CPO把光引擎和交换ASIC放到同一封装或同一板级近距离区域，缩短高速电连接，降低功耗和提高密度。</p><p>瓶颈：维护、激光光源、热、标准化、良率和故障更换。</p></article>
+          <article class="page-card"><h3>065. NPO</h3><p>NPO把光学模块放在交换ASIC附近但不完全共封装，试图在可维护性和电连接损耗之间折中。</p><p>它可能成为从可插拔到CPO之间的过渡形态。</p></article>
+          <article class="page-card"><h3>066. ELSFP</h3><p>ELSFP是外置激光小型可插拔形态，把光源做成可维护模块，给CPO/NPO光引擎供光。</p><p>投资看点：外置光源可靠性、光功率冗余、连接器和标准化。</p></article>
+          <article class="page-card"><h3>067. 交换ASIC</h3><p>交换ASIC负责接收、查表、调度、缓存和转发数据包。总容量从25.6T、51.2T走向102.4T，直接推动端口从400G/800G走向1.6T。</p><p>头部：Broadcom、NVIDIA、Cisco/Silicon One、Marvell等。</p></article>
+          <article class="page-card"><h3>068. 112G/224G SerDes</h3><p>112G SerDes支撑大量400G/800G，224G SerDes是1.6T和更高速率关键。SerDes能力决定交换ASIC到模块的电连接难度。</p><p>OIF CEI-224G和IEEE 802.3dj是重要标准观察点。</p></article>
+          <article class="page-card"><h3>069. Leaf-Spine</h3><p>Leaf接服务器，Spine连接多个Leaf，让任意服务器之间路径可预测。AI集群中，上联链路通常是高价值光模块集中区。</p><p>交换机端口速度升级，是光模块放量的重要先导指标。</p></article>
+          <article class="page-card"><h3>070. Rail-optimized</h3><p>Rail-optimized把相同GPU位置或相同通信模式接入相对固定轨道，减少拥塞和不可预测路径。</p><p>这会改变光模块数量、交换机层级和端口配置，不同云厂商方案差异很大。</p></article>
+          <article class="page-card"><h3>071. InfiniBand与以太网</h3><p>InfiniBand强调低延迟和HPC生态，以太网强调开放生态和规模经济。Spectrum-X等方案试图让以太网更适合AI集群。</p><p>对光模块而言，二者都会消耗高速端口，但认证和客户生态不同。</p></article>
+          <article class="page-card"><h3>072. NIC/DPU/SuperNIC</h3><p>服务器侧网卡决定GPU服务器如何接入网络。DPU/SuperNIC可以承担网络卸载、拥塞控制、安全和存储等任务。</p><p>网卡速率从400G走向800G/1.6T，会拉动服务器侧光连接。</p></article>
+          <article class="page-card"><h3>073. Retimer/AEC</h3><p>Retimer重新定时电信号，AEC把有源均衡放进铜缆。它们延长铜连接距离，但也增加功耗和成本。</p><p>铜与光不是非黑即白，而是在每个距离和速率点重新比较TCO。</p></article>
+          <article class="page-card"><h3>074. 一个AI集群需要多少链路</h3><p>链路数量由GPU数、服务器数、每服务器网卡数、leaf上联比、spine层级和冗余决定。相同GPU数，不同拓扑会产生不同光模块需求。</p><p>因此“GPU出货量 × 固定光模块数量”只是粗略估算。</p></article>
+          <article class="page-card"><h3>075. 400G阶段</h3><p>400G是高速数据中心光模块的重要基础盘，产品成熟、价格下降、竞争充分。它仍会在大量非最高端场景存在。</p><p>观察：400G价格压力会影响中低端模块厂利润。</p></article>
+          <article class="page-card"><h3>076. 800G阶段</h3><p>800G是当前AI数据中心高速光模块主力之一。Cignal AI公开摘要预计800G在2025仍是最快增长段之一。</p><p>竞争：Innolight、Coherent、Eoptolink、NVIDIA/Fabrinet等在不同口径下位居前列。</p></article>
+          <article class="page-card"><h3>077. 1.6T阶段</h3><p>1.6T通常需要200G/lane、224G电接口、更强DSP/线性链路、EML或硅光升级和更强散热。Cignal AI公开摘要称1.6T在2025进入选择性放量，2026预测更大。</p><p>关键是客户认证和良率。</p></article>
+          <article class="page-card"><h3>078. 3.2T阶段</h3><p>3.2T可能通过更高速lane、更多lane、CPO/NPO或新调制实现。短期更像路线图变量，不能把标准讨论等同于批量收入。</p><p>投资要跟踪IEEE、OIF、MSA和头部客户试点。</p></article>
+          <article class="page-card"><h3>079. 模块需求</h3><p>需求端由AI capex、GPU集群、交换机代际和链路距离决定。Cignal AI公开摘要预计2025 datacom optical component revenue 继续快速增长。</p><p>但价格下降会抵消部分收入弹性。</p></article>
+          <article class="page-card"><h3>080. 模块厂竞争</h3><p>模块厂竞争不是只比价格，还比客户认证、供应链、产能、良率、海外制造、交付和新代际研发速度。</p><p>公开摘要常提及Innolight、Coherent、Eoptolink、NVIDIA/Fabrinet等为800G/Datacom重要玩家。</p></article>
+          <article class="page-card"><h3>081. EML厂商</h3><p>EML供应链包括Lumentum、Coherent、Sumitomo、Mitsubishi、Broadcom/Avago历史能力以及部分亚洲光芯片厂。高端200G EML供给更紧。</p><p>占比：公开资料通常不披露精确份额，需看客户BOM和产能锁定。</p></article>
+          <article class="page-card"><h3>082. CW光源厂商</h3><p>CW Laser面向硅光和CPO需求，Lumentum、Coherent、Broadcom等均有公开布局。光源从模块内分散器件走向外置集中光源，会改变供应链位置。</p><p>看点：功率、寿命、冗余和可维护性。</p></article>
+          <article class="page-card"><h3>083. 硅光厂商</h3><p>硅光参与者包括Intel、Cisco/Acacia、Marvell、Coherent、NVIDIA、Ayar Labs、以及模块厂自研平台。硅光能力包括设计、流片、封装和外部光源整合。</p><p>竞争关键：不是版图，而是量产良率。</p></article>
+          <article class="page-card"><h3>084. DSP厂商</h3><p>Broadcom和Marvell在高速数据中心DSP/SerDes生态中极重要，MaxLinear、Semtech等也参与。DSP格局与交换ASIC、模块厂客户关系高度相关。</p><p>LPO若扩大，会影响独立DSP单机价值。</p></article>
+          <article class="page-card"><h3>085. Driver/TIA厂商</h3><p>Driver/TIA供应商包括Macom、Semtech、MaxLinear、Broadcom、Marvell及模块厂/芯片厂定制。高端产品要求高速、低噪、低功耗和光器件匹配。</p><p>竞争通常是design-in和客户验证驱动。</p></article>
+          <article class="page-card"><h3>086. 连接器厂商</h3><p>US Conec、Senko、Corning、Molex、Amphenol等在光连接器和高密度布线中重要。连接器看似标准件，但专利、精度和客户认证构成壁垒。</p><p>高速AI机房提高高密度连接需求。</p></article>
+          <article class="page-card"><h3>087. FAU厂商</h3><p>FAU供应商既包括Corning、Molex等国际无源器件厂，也包括TFC等精密光器件厂商。硅光、CPO、AWG和光引擎越发展，FAU耦合价值越高。</p><p>看点：自动化耦合和批量一致性。</p></article>
+          <article class="page-card"><h3>088. 交换机厂商</h3><p>Arista、Cisco、NVIDIA、白盒交换机厂和云厂商自研平台共同构成AI网络系统竞争。Arista公开资料强调800G AI leaf/spine，NVIDIA强调AI网络平台。</p><p>交换机决定光模块端口配置。</p></article>
+          <article class="page-card"><h3>089. 测试设备厂商</h3><p>Keysight、Anritsu、Tektronix、EXFO、VIAVI等提供高速电/光测试能力。速率越高，测试设备越贵，测试时间越长。</p><p>测试产能可能成为模块放量隐藏瓶颈。</p></article>
+          <article class="page-card"><h3>090. 制造瓶颈</h3><p>瓶颈可能在InP外延、200G EML、CW光源、DSP、FAU、自动耦合、测试设备、海外制造和客户认证。瓶颈不是固定的，会随扩产和路线变化迁移。</p><p>研究要持续更新。</p></article>
+          <article class="page-card"><h3>091. 中国供应链</h3><p>中国模块厂在高速光模块集成、成本和交付上具备强竞争力；部分上游光芯片、DSP和高端设备仍受全球供应链影响。</p><p>投资看点：上游国产化、海外产能、客户认证和贸易风险。</p></article>
+          <article class="page-card"><h3>092. 云厂商采购</h3><p>云厂商通常多供应商认证，既要性能也要供应安全。进入主力BOM需要长期互通、质量、交付和价格验证。</p><p>新进入者不是不能做样品，而是难以快速进入大规模采购。</p></article>
+          <article class="page-card"><h3>093. 客户认证</h3><p>认证包括样品测试、系统互通、可靠性、工厂审核、量产爬坡和现场表现。一个环节不过，产品就不会成为主力。</p><p>这解释了为什么头部客户格局常常相对稳定。</p></article>
+          <article class="page-card"><h3>094. ASP</h3><p>光模块ASP通常随代际成熟下降。收入增长来自量增和代际升级，利润则取决于价格下降、良率提升和物料成本。</p><p>高景气也可能伴随价格压力。</p></article>
+          <article class="page-card"><h3>095. 毛利率</h3><p>毛利率受产品代际、客户结构、物料短缺、良率、汇率和价格年降影响。上游短缺期间，模块厂未必能完全转嫁成本。</p><p>要同时看收入、毛利率和现金流。</p></article>
+          <article class="page-card"><h3>096. 库存周期</h3><p>AI需求强不代表库存永远健康。客户提前备货、物料锁定和路线切换都可能造成短期库存波动。</p><p>跟踪订单能见度、交期和客户资本开支指引。</p></article>
+          <article class="page-card"><h3>097. 技术路线风险</h3><p>EML、硅光、LPO、CPO/NPO、薄膜铌酸锂都可能改变价值分布。路线不一定颠覆需求，但可能重排利润池。</p><p>投资组合要避免只押一个概念词。</p></article>
+          <article class="page-card"><h3>098. 如何看公告</h3><p>“发布1.6T样品”不等于“批量出货”；“通过认证”不等于“主力份额”；“客户合作”不等于“盈利释放”。</p><p>要问：规格、客户、数量、时间、毛利、良率、物料来源。</p></article>
+          <article class="page-card"><h3>099. 如何搭跟踪表</h3><p>把每家公司拆成：产品代际、客户、核心物料、产能、良率、认证、ASP、毛利率、资本开支、技术路线。每季更新一次。</p><p>这样比追概念新闻更接近产业研究。</p></article>
+          <article class="page-card"><h3>100. 总结</h3><p>AI光通信是计算集群规模化后的物理必然。真正的投资研究，要同时懂光学、电学、制造、客户认证和竞争格局。</p><p>一句话：光模块是入口，产业链和制造能力才是深水区。</p></article>
+        </div>
+
+        <div class="deep-panel">
+          <!-- DEEP_MANUFACTURING: InP MOCVD SiPh TFLN process equipment -->
+          <h3>光芯片制造工艺深水区：InP、硅光、薄膜铌酸锂分别怎么做</h3>
+          <p>光芯片不是“设计好交给代工厂”这么简单。不同材料平台的制造逻辑完全不同：InP擅长发光，硅光擅长集成和CMOS兼容，薄膜铌酸锂擅长高速低损耗调制。每条路线都需要专门设备、工艺窗口和封装测试能力。</p>
+          <table>
+            <thead><tr><th>材料平台</th><th>核心产品</th><th>典型制造流程</th><th>关键设备</th><th>工艺难点</th><th>代表厂商/生态</th></tr></thead>
+            <tbody>
+              <tr><td>InP / III-V</td><td>DFB、EML、SOA、部分PD</td><td>InP衬底清洗 → MOCVD/MBE外延 → 光刻 → 光栅/波导刻蚀 → 选择性再生长 → 金属化 → 钝化 → 解理 → 镀膜 → 老化筛选 → 封装。</td><td>MOCVD、MBE、Stepper/EBL、ICP/RIE、PECVD、PVD/蒸镀、快速退火、解理机、镀膜机、老化炉、光电探针台。</td><td>外延缺陷、波长一致性、腔面质量、热阻、调制带宽、寿命和200G/lane良率。</td><td>Lumentum、Coherent、Sumitomo、Mitsubishi、Broadcom/Avago历史能力、部分亚洲光芯片厂。</td></tr>
+              <tr><td>硅光 SiPh</td><td>PIC、MZM、环形调制器、波导、复用器、Ge PD</td><td>SOI晶圆 → DUV光刻 → 硅波导刻蚀 → 离子注入/退火 → 氧化/氮化硅沉积 → Ge选择性外延 → 金属互联 → 钝化 → 晶圆级光电测试 → 切割封装。</td><td>CMOS光刻机、刻蚀机、离子注入、退火炉、CVD/PVD、CMP、Ge外延、自动光探针台、主动耦合设备。</td><td>耦合损耗、热漂移、环形器件温控、Ge暗电流、外部光源集成、封装良率。</td><td>Intel、Cisco/Acacia、Marvell、Coherent、NVIDIA、Ayar Labs、IMEC/GlobalFoundries/TSMC生态。</td></tr>
+              <tr><td>薄膜铌酸锂 TFLN</td><td>高速MZM、相位调制器、相干调制器</td><td>LNOI晶圆 → 光刻 → 铌酸锂刻蚀/脊波导 → 电极沉积 → 包层沉积 → 端面/光栅耦合 → 射频封装 → 高速测试。</td><td>LNOI晶圆、电子束/DUV光刻、ICP刻蚀、PVD/Au电极、电镀、CMP/抛光、射频探针台、VNA/BERT。</td><td>铌酸锂刻蚀难、侧壁粗糙导致损耗、晶圆供应、驱动电极设计、封装生态仍在成熟。</td><td>HyperLight、Liobate、Lightwave Logic生态、部分相干光器件厂和研究型代工平台。</td></tr>
+              <tr><td>GaAs / VCSEL</td><td>VCSEL阵列、短距多模光源</td><td>GaAs衬底 → DBR外延 → 氧化孔径 → 台面刻蚀 → 金属化 → 阵列测试 → 封装。</td><td>MOCVD、氧化炉、光刻、刻蚀、金属化、阵列测试平台。</td><td>高速调制、温度稳定、阵列一致性、短距应用边界。</td><td>Coherent、Lumentum、ams OSRAM等VCSEL生态。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="deep-panel">
+          <!-- COMPETITION_MATRIX: public-source-share-framework suppliers market-structure -->
+          <h3>核心生产商与竞争格局总表</h3>
+          <p>下表把“核心生产商、占比、竞争格局”统一放在一个公开口径框架里。由于很多精确份额来自付费报告或客户BOM，本文只在公开摘要明确支持时给出方向性结论；否则用梯队和格局描述，避免假精确。</p>
+          <table>
+            <thead><tr><th>环节</th><th>核心生产商/梯队</th><th>公开份额/占比口径</th><th>竞争格局</th><th>投资跟踪</th></tr></thead>
+            <tbody>
+              <tr><td>800G/1.6T Datacom模块</td><td>Innolight、中际旭创；Eoptolink、新易盛；Coherent；NVIDIA/Fabrinet；Accelink、华工科技、AOI等。</td><td>Cignal AI公开摘要：2024口径中Coherent曾居800G首位，2025/3Q25口径显示Innolight保持800GbE出货领先，Eoptolink、Coherent、NVIDIA差距缩小。未披露精确百分点。</td><td>头部集中但竞争加剧。中国模块厂强在成本、交付和迭代；美国/垂直厂强在关键器件、客户生态和系统绑定。</td><td>800G/1.6T出货、ASP、海外产能、客户认证、核心物料锁定。</td></tr>
+              <tr><td>EML/激光器</td><td>Lumentum、Coherent、Sumitomo、Mitsubishi、Broadcom相关能力、部分亚洲供应商。</td><td>Cignal AI公开摘要把Coherent、Broadcom、Lumentum列为关键光组件来源。精确EML份额多未公开。</td><td>200G/lane EML供给紧，材料和外延能力决定扩产速度。头部客户会锁定产能。</td><td>MOCVD产能、200G EML良率、长期协议、价格和交期。</td></tr>
+              <tr><td>CW Laser/外置光源</td><td>Lumentum、Coherent、Broadcom、部分InP光源厂。</td><td>无统一公开份额。厂商产品页可确认CW用于硅光收发器和CPO相关架构。</td><td>随硅光和CPO/NPO提升重要性，竞争从单颗激光器转向高功率、多通道、冗余和可维护光源模块。</td><td>ELSFP标准、CPO项目、功率/寿命、客户验证。</td></tr>
+              <tr><td>硅光PIC</td><td>Intel、Cisco/Acacia、Marvell、Coherent、NVIDIA、Ayar Labs、模块厂自研。</td><td>公开资料能确认布局，难确认统一份额，因为硅光可作为内部平台、模块产品或CPO光引擎。</td><td>平台化竞争。设计、代工、封装、外部光源和测试缺一不可。</td><td>硅光模块占比、CPO/NPO落地、外置光源供应、良率。</td></tr>
+              <tr><td>DSP/SerDes</td><td>Broadcom、Marvell、MaxLinear、Semtech；交换ASIC内含SerDes的NVIDIA、Cisco等。</td><td>高端PAM4 DSP精确份额不公开；Marvell/Broadcom官方资料支持其在1.6T DSP和交换平台中的核心地位。</td><td>头部集中，客户生态和工艺节点重要。LPO会改变部分价值分布。</td><td>1.6T DSP功耗、224G SerDes、LPO导入、交换ASIC绑定。</td></tr>
+              <tr><td>Driver/TIA</td><td>Macom、Semtech、MaxLinear、Broadcom、Marvell、模块厂定制。</td><td>多数不披露份额，常以design-in和模块BOM体现。</td><td>模拟高速芯片市场分散但进入高端客户难。要与EML/硅光调制器匹配。</td><td>200G/lane线性、噪声、功耗、与主流光器件绑定。</td></tr>
+              <tr><td>FAU/透镜/无源</td><td>Corning、Molex、TFC、Senko、US Conec、Amphenol及亚洲精密光器件厂。</td><td>精确份额通常不公开。产品能力可从FAU、MPO/MTP、光纤阵列、连接器产品线验证。</td><td>壁垒在精密制造和客户认证。硅光/CPO越发展，对主动耦合和FAU需求越高。</td><td>FAU产能、自动化耦合、插损指标、CPO项目。</td></tr>
+              <tr><td>交换ASIC/交换机</td><td>Broadcom、NVIDIA、Cisco/Silicon One、Marvell；系统侧Arista、Cisco、NVIDIA、白盒厂商。</td><td>Broadcom、NVIDIA、Arista等公开产品支持51.2T/102.4T和800G/1.6T路线，但客户份额需用第三方报告。</td><td>ASIC和系统生态共同竞争。AI网络从“通用交换”转向“AI fabric”。</td><td>102.4T切换、800G/1.6T端口、Spectrum-X/InfiniBand、客户capex。</td></tr>
+              <tr><td>测试设备</td><td>Keysight、Anritsu、Tektronix、EXFO、VIAVI等。</td><td>精确份额不写；公开产品线可验证高速BERT、示波器和光测试能力。</td><td>速率升级带来测试设备迭代，测试瓶颈影响模块产能。</td><td>224G/1.6T测试方案、交期、模块厂资本开支。</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -1765,6 +1986,12 @@
           <li>LPO-MSA, <a href="https://www.lpo-msa.org/home.html">Linear Pluggable Optics overview</a>；OIF, <a href="https://www.oiforum.com/oif-announces-external-laser-small-form-factor-pluggable-elsfp-implementation-agreement-paving-the-way-for-advancements-in-co-packaged-optics-applications/">External Laser Small Form-Factor Pluggable IA</a>；OIF, <a href="https://www.oiforum.com/oif-launches-the-industrys-first-co-packaging-standard-the-3-2t-co-packaged-module-implementation-agreement/">3.2T Co-Packaged Module IA</a>。</li>
           <li>US Conec, <a href="https://www.usconec.com/connectors/mtp-connectors">MTP Connectors</a>；Corning, <a href="https://www.corning.com/oem-solutions/worldwide/en/home/products-solutions/optical-communication-components/fiber-arrays.html">Fiber Array Units</a>；Molex, <a href="https://www.molex.com/en-us/products/optical-solutions/optical-fiber/optical-arrays">Optical Assemblies and Arrays</a>。</li>
           <li>InnoLight, <a href="https://www.innolight.com/data-center-networking">AI and Data Center Networking</a>；Eoptolink, <a href="https://www.eoptolink.com/product-solutions">Product Solutions</a> and <a href="https://www.eoptolink.com/product-solutions/16t">1.6T products</a>；Accelink, <a href="https://www.accelink.com/en/lighting_your_dreams/OpticalTransceivers.html?cat_id=1729748745307234306">Optical Transceivers</a>；HGTECH International, <a href="https://hgintl.hgtech.com.cn/OpticalCommunication/index.htm">Optical Communication Products</a>。</li>
+          <li>Cignal AI, <a href="https://cignal.ai/2026/04/datacom-optical-component-revenue-surpasses-19b-in-2025/">Datacom Optical Component Revenue Surpasses $19B in 2025</a>；Cignal AI, <a href="https://cignal.ai/2025/05/800gbe-optics-shipments-to-grow-60-in-2025/">800GbE Optics Shipments to Grow 60% in 2025</a>；Cignal AI, <a href="https://cignal.ai/optco/">Optical Components market research methodology</a>。</li>
+          <li>IEEE 802.3, <a href="https://www.ieee802.org/3/dj/index.html">IEEE P802.3dj 200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s Ethernet Task Force</a>。</li>
+          <li>AIXTRON, <a href="https://www.aixtron.com/en/products/mocvd-systems">MOCVD Systems</a>；Veeco, <a href="https://www.veeco.com/products/mocvd-systems/">MOCVD Systems</a>；IQE, <a href="https://www.iqep.com/products/">Compound semiconductor epitaxy products</a>；AXT, <a href="https://www.axt.com/products/indium-phosphide/">Indium Phosphide substrates</a>。</li>
+          <li>GlobalFoundries, <a href="https://gf.com/gf-fotonix-platform/">GF Fotonix silicon photonics platform</a>；Intel, <a href="https://www.intel.com/content/www/us/en/architecture-and-technology/silicon-photonics/silicon-photonics-overview.html">Silicon Photonics overview</a>；Synopsys, <a href="https://www.synopsys.com/photonic-solutions.html">Photonic Solutions</a>。</li>
+          <li>HyperLight, <a href="https://www.hyperlightcorp.com/technology">Thin-film lithium niobate photonic technology</a>；Liobate, <a href="https://www.liobate.com/">Thin-film lithium niobate platform</a>。</li>
+          <li>Keysight, <a href="https://www.keysight.com/us/en/solutions/high-speed-digital/800g-1-6t-design-test.html">800G/1.6T design and test</a>；Anritsu, <a href="https://www.anritsu.com/en-us/test-measurement/solutions/high-speed-optical-communication">High-speed optical communication test solutions</a>；EXFO, <a href="https://www.exfo.com/en/solutions/data-center-interconnect/">Data center interconnect test solutions</a>；VIAVI, <a href="https://www.viavisolutions.com/en-us/solutions/data-center-network-testing">Data center network testing</a>。</li>
         </ol>
 
         <p class="footnote">说明：本文是产业教育和研究框架，不构成投资建议。涉及市场规模、份额、ASP和公司经营数据的内容若未由公司或标准组织直接披露，均应视为方向性或公开资料口径，需在正式投资决策前结合最新公告、财报、客户验证和第三方数据复核。</p>
