@@ -8,7 +8,7 @@ import csv
 import re
 import sys
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, timedelta
 from io import StringIO
 
 
@@ -150,6 +150,13 @@ def build_sentence(summary: dict[str, object], start: date, end: date) -> str:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", help="single target date, e.g. 2026-07-03")
+    parser.add_argument(
+        "--week-date",
+        help=(
+            "weekly report anchor date, e.g. 2026-07-10; "
+            "the range is that week's Monday through this date"
+        ),
+    )
     parser.add_argument("--start-date", help="range start date, e.g. 2026-06-29")
     parser.add_argument("--end-date", help="range end date, e.g. 2026-07-09")
     parser.add_argument(
@@ -171,6 +178,9 @@ def main() -> int:
     args = parse_args()
     if args.date:
         start = end = require_date(args.date, "--date")
+    elif args.week_date:
+        end = require_date(args.week_date, "--week-date")
+        start = end - timedelta(days=end.weekday())
     else:
         start = require_date(args.start_date, "--start-date")
         end = require_date(args.end_date, "--end-date")

@@ -14,6 +14,8 @@ Supported outputs:
 - Single day: `2026年7月3日一共已发布XX条产品宣发快讯...`
 - Date range or weekly report: `2026年6月29日至2026年7月9日，一共已发布XXXX条产品宣发快讯...`
 
+Weekly report definition: when the user asks for a 周报 and provides one date, the report range is from Monday of that date's calendar week through the user-provided date, inclusive. Example: if the user asks for `2026年7月10日周报`, use `2026年7月6日至2026年7月10日`.
+
 The only Tencent Docs acquisition workflow for this skill is: open the webpage without logging in, focus the sheet grid, copy all visible sheet data with `Ctrl+A` and `Ctrl+C`, then summarize the copied TSV with `scripts/summarize_nf_flash.py`.
 
 ## Absolute Safety Boundary
@@ -50,7 +52,7 @@ Forbidden actions:
 Ask for missing values only when they are not clear:
 
 - Tencent Docs sheet link.
-- Either one target date, or a start date and end date.
+- Either one target date, one weekly report anchor date, or a start date and end date.
 - Whether to count only product publicity rows. Default: count rows whose `宣传分类（固收+、ETF、主动权益）` is `ETF` or `主动权益`; exclude `/`, blank, `指数基金`, and non-product rows such as `司南投顾`.
 
 If the user writes an incomplete date range such as `2026年6月29日至2026年7月日`, infer the end date from the latest copied sheet date only if the copied data makes it obvious; otherwise ask one concise clarification.
@@ -119,6 +121,14 @@ $env:PYTHONUTF8 = "1"
 Get-Content .\merged.tsv -Raw | python "C:\Users\60346\.codex\skills\nf-flash-report\scripts\summarize_nf_flash.py" --start-date 2026-06-29 --end-date 2026-07-09
 ```
 
+Weekly report from a user-provided date:
+
+```powershell
+$OutputEncoding = [System.Text.UTF8Encoding]::new()
+$env:PYTHONUTF8 = "1"
+Get-Clipboard -Raw | python "C:\Users\60346\.codex\skills\nf-flash-report\scripts\summarize_nf_flash.py" --week-date 2026-07-10
+```
+
 On Windows, set `$OutputEncoding` before piping Chinese TSV into Python; otherwise Chinese column names may become `?` and the script will report missing columns. If `python` is unavailable, use the bundled runtime Python if known from the current environment.
 
 ## Output Rules
@@ -143,3 +153,5 @@ Date range or weekly report:
 ```text
 YYYY年M月D日至YYYY年M月D日，一共已发布N条产品宣发快讯：（1）ETF类产品宣发快讯共E条，重点推广产品涵盖A、B、C等。（2）主动权益类宣发快讯共Q条，重点推广产品涵盖X、Y等。发布平台覆盖P、Q等。
 ```
+
+For 周报, compute the start date as the Monday of the user-provided date's week and the end date as the user-provided date.
