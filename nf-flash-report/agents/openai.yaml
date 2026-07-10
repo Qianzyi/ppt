@@ -1,0 +1,4 @@
+interface:
+  display_name: "NF快讯日报"
+  short_description: "不登录腾讯文档，网页复制并统计宣发快讯"
+  default_prompt: "Use $nf-flash-report to directly copy a Tencent Docs NF快讯统计表 from the webpage without logging in, then summarize a single day or date range."
